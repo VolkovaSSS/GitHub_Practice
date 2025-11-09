@@ -2,7 +2,8 @@ from src import masks
 
 
 def mask_account_card(requisites: str) -> str:
-    """Возвращает маску номера счета или карты"""
+    """Возвращает маску номера ПРОСТО ЧТО-ТО ИЗМЕНИЛА
+    docstring  ВЕТКЕ DEVELOP """
 
     if not isinstance(requisites, str):
         raise TypeError("Некорректный формат ввода реквизитов")
