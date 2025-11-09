@@ -4,12 +4,9 @@ def get_mask_card_number(card_number: str) -> str:
     if not isinstance(card_number, str):
         raise TypeError("Некорректный номер карты")
     if 12 < len(card_number) < 20:
-        first_slice = list(card_number)[:6]
-        first_slice.insert(4, " ")
-        first_str = "".join(first_slice)
-        end_str = card_number[-4:]
-        masked_card_number = first_str + "** **** " + end_str
-        return masked_card_number
+        hidden_number = ["*" if index in [6, 7, 8, 9, 10, 11] else char for index, char in enumerate(card_number)]
+        mask_number = "".join(hidden_number)
+        return f"{mask_number[0:4]}  {mask_number[4:8]} {mask_number[8:12]} {mask_number[12:]}"
     else:
         raise ValueError("Некорректный номер карты")
 
@@ -21,7 +18,6 @@ def get_mask_account(account: str) -> str:
         raise TypeError("Некорректный номер счета")
     if 14 < len(account) < 35:
         end_str = account[-4:]
-        masked_account = "**" + end_str
-        return masked_account
+        return f"**{end_str}"
     else:
         raise ValueError("Некорректный номер счета")
